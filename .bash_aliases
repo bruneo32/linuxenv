@@ -4,8 +4,12 @@
 if [[ $- == *i* && -z "$TMUX" ]]; then
 	exec tmux
 fi
-# Start tty hbar nicely
-nice -n5 tty_hbar &
+
+# Only if not running in graphics mode
+if [[ -z $DISPLAY ]]; then
+	# Start tty hbar nicely as a bg job
+	nice -n5 tty_hbar &
+fi
 
 # Aliases
 alias sudo='sudo '	# This allows sudo to run aliases
